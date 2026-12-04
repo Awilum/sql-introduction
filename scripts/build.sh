@@ -35,16 +35,23 @@ for LOCALE in "${LOCALES[@]}"; do
 
   if [[ "$LOCALE" == "ru" ]]; then
     TITLE="Об издании"
-    DESC_1="Перед вами экземпляр книги **SQL Введение**, собранный из исходного репозитория Git."
+
+    DESC_1="Эта электронная версия книги **«SQL Введение»** собрана из исходных материалов проекта."
+
     DESC_2="Версия: **${VERSION}** (коммит **${COMMIT}**, ветка **${BRANCH}**). Дата сборки: ${BUILD_DATE}."
-    DESC_3="Каждая сборка создаётся напрямую из исходного кода книги, что обеспечивает воспроизводимость версии."
-    DESC_4="Исходный репозиторий: ${REPO_URL}"
+
+    DESC_3="Читать актуальную онлайн-версию: [SQL Введение](https://sql.sergeyromanenko.com/books/sql-introduction/)."
+
+    DESC_4="Официальный сайт проекта: [sql.sergeyromanenko.com](https://sql.sergeyromanenko.com/)."
+
+    DESC_5="Исходный код книги: [GitHub](https://github.com/Awilum/sql-introduction)."
   else
     TITLE="About this edition"
     DESC_1="This copy of **SQL Introduction** was generated from the Git repository."
     DESC_2="Version **${VERSION}** (commit **${COMMIT}**, branch **${BRANCH}**). Build date: ${BUILD_DATE}."
     DESC_3="Each build is reproducible and generated directly from source code."
     DESC_4="Repository: ${REPO_URL}"
+    DESC_5="Online book: https://sql.sergeyromanenko.com/books/sql-introduction/"
   fi
 
   cat > "$GEN_DIR/00-build-info.md" <<EOF
@@ -57,6 +64,8 @@ ${DESC_2}
 ${DESC_3}
 
 ${DESC_4}
+
+${DESC_5}
 EOF
 
   # -------------------------
@@ -68,7 +77,7 @@ EOF
     "$GEN_DIR/00-build-info.md"
     $SRC_DIR/chapters/*.md
   )
- 
+  
   RESOURCE_PATH="$SRC_DIR:$SRC_DIR/images:$SRC_DIR/chapters:$GEN_DIR"
 
   # -------------------------
