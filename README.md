@@ -10,8 +10,6 @@ No previous programming or database experience is required.
 
 An English translation and additional language editions are planned. Until they are published, the reading and download links below lead to the Russian edition.
 
-![SQL Introduction — A beginner's guide to SQL and relational databases](ru/book/images/cover.png)
-
 ## Read and Download the Book
 
 Start reading online or choose the format that works best for you.
